@@ -119,7 +119,7 @@ byte bus_pins[2] = {36,4}; //First value - RX pin, second value - TX pin
 #define DEFAULT_FLAG FL_SW_CTL_RONLY
 
 // Setting to determine on ESP32 whether to use SD card adapter (if present) or ESP32's internal flash.
-// SD card should always be preferred to protect the ESP32's flash from wearing down.
+// SD card (MBR partition / FAT format) should always be preferred to protect the ESP32's flash from wearing down.
 uint8_t LogDestination = SDCARD;  // Possible logging devices: SDCARD (0) = SD card, FLASH (1) = ESP32's flash memory
 // If you use an SD card reader on the Joy-It ESP32 NodeMCU, you can configure the SPI pins here:
 #define SD_SCK 18
@@ -144,41 +144,66 @@ uint8_t logTelegram = LOGTELEGRAM_OFF;
 unsigned long log_interval = 60;  // Logging interval (to SD card, UDP and MQTT broker) in seconds
 parameter log_parameters[40] = {
 // parameter, destination (as in dest_address below, -1 means "default (dest_address) address")
-  {3110, -1},
-  {3111, -1},
-  {3113, -1},
-  {3114, -1},
-  {3116, -1},
-  {8006, -1},
-  {8400, -1},
-  {8406, -1},
-  {8407, -1},
-  {8410, -1},
-  {8411, -1},
-  {8412, -1},
-  {8413, -1},
-  {8425, -1},
-  {8460, -1},
-  {8700, -1},
-  {8730, -1},
-  {8740, -1},
-  {8820, -1},
-  {8821, -1},
-  {8830, -1}
+  { 1620, -1},
+  { 3110, -1},
+  { 3111, -1},
+  { 3113, -1},
+  { 3114, -1},
+  { 3116, -1},
+  { 8006, -1},
+  { 8400, -1},
+  { 8406, -1},
+  { 8407, -1},
+  { 8410, -1},
+  { 8411, -1},
+  { 8412, -1},
+  { 8413, -1},
+  { 8425, -1},
+  { 8458, -1},
+  { 8460, -1},
+  { 8700, -1},
+  { 8730, -1},
+  { 8740, -1},
+  { 8820, -1},
+  { 8821, -1},
+  { 8830, -1},
+  {20800, -1},
+  {20801, -1},
+  {20802, -1},
+  {  700, -1},
+  {  710, -1},
+  {  712, -1},
+  {  714, -1},
+  {10112, -1},
+  { 1610, -1},
+  { 1612, -1},
+  { 1645, -1},
+  {10024, -1},
+  {10025, -1},
+  {10029, -1}
 };
 
-// Compile MQTT extension: activate sending log_parameters to MQTT broker every log_interval seconds
-char mqtt_broker_addr[33] = "homeassistant.local:1883"; // MQTT broker. Adjust LoggingMode to activate. Can be IP address or hostname. Optional port can be specified after trailing colon. If omitted, port defaults to 1883.
-char MQTTUsername[65] = "user";               // Set username for MQTT broker here or set empty string if no username/password is used.
-char MQTTPassword[65] = "pass";        // Set password for MQTT broker here or set empty string if no password is used.
-char MQTTTopicPrefix[65] = "BSB-LAN"; 	          // Mandatory: Choose the "topic" for MQTT messages here.
-byte mqtt_mode = 1; // MQTT: 1 - send messages in plain text format, 2 - send messages in JSON format, 3 - send messages in rich JSON format. Use this if you want a json package of your logging information printed to the mqtt topic
+char mqtt_broker_addr[65] = "homeassistant.local:1883"; // MQTT broker. Adjust LoggingMode to activate. Can be IP address or hostname. Optional port can be specified after trailing colon. If omitted, port defaults to 1883.
+char MQTTUsername[65] = "user";                 // Set username for MQTT broker here or set empty string if no username/password is used.
+char MQTTPassword[65] = "pass";                 // Set password for MQTT broker here or set empty string if no password is used.
+char MQTTTopicPrefix[65] = "BSB-LAN"; 	        // Mandatory: Choose the "topic" for MQTT messages here.
+bool MQTTRefAD = false;                         // Update the MQTT auto-discovery entries in case the broker loses this information.
+
+// MQTT mode
 // JSON payload will be of the structure: {"MQTTDeviceID": {"status":{"log_param1":"value1"}}}
 // rich JSON payload will be of the structure: {"MQTTDeviceID": {"id": "parmeter number from log values", "name": "parameter name from logvalues", "value": "query result", "desc": "enum value description", "unit": "unit of measurement", "error", error code}}
-byte mqtt_unit_set = CF_MQTT_UNIT_HOMEASSISTANT; // Units: CF_MQTT_UNIT_LOCALIZED, CF_MQTT_UNIT_HOMEASSISTANT, CF_MQTT_UNIT_NONE
+byte mqtt_mode = 1; // MQTT: 1 - send messages in plain text format, 2 - send messages in JSON format, 3 - send messages in rich JSON format. Use this if you want a json package of your logging information printed to the mqtt topic
 
-// Optional: Define a device name to use as header in json payload. In case of empty string, "BSB-LAN" will be used.
-// This value is also used as a client ID towards the MQTT broker, change it if you have more than one BSB-LAN on your broker.
+// MQTT unit settings
+// The default of CF_MQTT_UNIT_LOCALIZED will send unit strings in the configured language, exactly as shown in the BSB-LAN web interface.
+// The CF_MQTT_UNIT_HOMEASSISTANT sends unit strings in the exact format used by Home Assistant to avoid warning messages about unknown unit strings. Home Assistant currently doesn't handle localised units correctly for certain sensors.
+// Finally CF_MQTT_UNIT_NONE will send MQTT messags with no unit text.
+// This setting does not affect the web interface which will always show units in the localized language.
+// When selecting Home Assistant as the unit format, the 'device_class' string will be sent for compatible parameters during MQTT auto-discovery so that automations can correctly identify sensor classes.
+byte mqtt_unit_set = CF_MQTT_UNIT_HOMEASSISTANT; // Unit localisation option for MQTT messages. Options are: CF_MQTT_UNIT_LOCALIZED, CF_MQTT_UNIT_HOMEASSISTANT, CF_MQTT_UNIT_NONE
+
+// Optional: Define a device name to use as header in the MQTT JSON payload. In case of empty string, "BSB-LAN" plus the last six digits of the device's MAC address will be used.
+// This value is also used as a client ID towards the MQTT broker.
 char MQTTDeviceID[32] = "BSB-LAN";
 
 // Logging mode: 0 - disabled, 1 - write values to SD card, 2 - write 24h averages to SD card, 4 - send values to MQTT, 8 - send only logged parameter values to MQTT broker, 16 -  send values to UDP. Can be any sum of these values.
@@ -277,7 +302,13 @@ byte debug_mode = 1;  // Debug mode: 0 - disabled, 1 - send debug messages to se
 byte verbose = 1;     // If set to 1, all messages on the bus are printed to debug interface. Set to 2 only if you are asked by the developers as the extensive output will significantly slow down the microcontroller.
 bool show_unknown = true; // true - show all parameters, false - hide unknown parameters from web display (parameters will still be queried and therefore take time!)
 
-#define CONFIG_VERSION 42
+// Storage for custom EEPROM values. Set initial values here.
+byte custom_eeprom[64] = { 0 };
+
+#define CONFIG_VERSION 43
+
+//#define NO_TLS  // TLS is used, for example, when connecting securely to remote MQTT brokers. However, disabling TLS will save considerable amount of flash memory. Consider disabling TLS if you only connect to hosts in your local network and encounter flash memory shortage.
+//#define CUSTOM_PARTITION_TABLE  // If you use a microcontroller with more than 4MB flash (such as the POE-ISO 16MB), you can activate this definement, so that BSB-LAN will compile with a partition scheme other than "Minimal SPIFFS".
 
 /************************************************************************************/
 /************************************************************************************/

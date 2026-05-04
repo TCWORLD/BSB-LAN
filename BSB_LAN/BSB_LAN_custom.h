@@ -6,6 +6,10 @@
 
 #include "BSB_LAN_custom_global.h"
 
+extern float custom_floats[20];
+extern long custom_longs[20];
+extern byte custom_eeprom[64];
+
 int custom_loop(void) {
 #endif
 
