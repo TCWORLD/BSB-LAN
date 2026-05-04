@@ -142,6 +142,8 @@ UIStrings["MENU_TEXT_FSP"] = "Freier Speicher im Dateisystem";
 UIStrings["MENU_TEXT_CNV"] = "Kategorie nicht für dieses Zielgerät verfügbar.";
 
 UIStrings["STR_24A_TEXT"] = "24h Durchschnittswert";
+UIStrings["S_ERROR"] = "Aktueller Fehlercode";
+UIStrings["S_MAINT"] = "Aktueller Wartungscode";
 
 //WEBCONFIG
 UIStrings["CF_USEEEPROM_TEXT"] = "Konfiguration aus EEPROM lesen";
@@ -250,13 +252,13 @@ UIStrings["STR15086_TEXT"] = "Zeitschaltprogramm Sonntag";
 UIStrings["STR20100_TEXT"] = "DHT22 Sensor ID";
 UIStrings["STR20101_TEXT"] = "DHT22 Sensor Temperatur";
 UIStrings["STR20102_TEXT"] = "DHT22 Sensor Luftfeuchtigkeit";
-UIStrings["STR20103_TEXT"] = "DHT22 Sensor Abs Luftfeuchtigkeit";
+UIStrings["STR20103_TEXT"] = "DHT22 Sensor Abs. Luftfeuchtigkeit";
 UIStrings["STR20200_TEXT"] = "BME280 Sensor ID";
 UIStrings["STR20201_TEXT"] = "BME280 Sensor Temperatur";
 UIStrings["STR20202_TEXT"] = "BME280 Sensor Luftfeuchtigkeit";
-UIStrings["STR20203_TEXT"] = "BME280 Sensor Pressure";
-UIStrings["STR20204_TEXT"] = "BME280 Sensor Altitude";
-UIStrings["STR20205_TEXT"] = "BME280 Sensor Abs Luftfeuchtigkeit";
+UIStrings["STR20203_TEXT"] = "BME280 Sensor Luftdruck";
+UIStrings["STR20204_TEXT"] = "BME280 Sensor Höhe";
+UIStrings["STR20205_TEXT"] = "BME280 Sensor Abs. Luftfeuchtigkeit";
 UIStrings["STR20300_TEXT"] = "DS18B20 Sensor ID";
 UIStrings["STR20301_TEXT"] = "DS18B20 Sensor Temperatur";
 UIStrings["STR20500_TEXT"] = "MAX! Sensor ID";

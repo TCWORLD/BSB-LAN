@@ -3,12 +3,12 @@
 Dies ist eine Liste von Modellen verschiedener Hersteller, die in der Vergangenheit mit BSB-LAN getestet wurden. Bitte beachte, dass die Hersteller jederzeit die technischen Spezifikationen, einschließlich des Controllers, ändern können, ohne den Modellnamen (oder nur einen sehr kleinen Teil davon) zu ändern. Wenn wir von solchen Änderungen erfahren, werden wir sie hier auflisten, aber offensichtlich ist diese Liste in beide Richtungen nicht vollständig. Also überprüfe in jedem Fall selbst, ob deine Heizung die notwendigen Anschlüsse für die Verwendung von BSB-LAN hat.
 
 - Brötje: BBK, BBS, BGB, BLW (**siehe Ausnahmen unten!**), BMK, BMR, BOB, BSK, BSW, Eurocontrol, ISR, LogoBloc, SGB, SOB, SPK, WBC (**siehe Ausnahmen unten!**), WBS (**siehe Ausnahmen unten!**), WGB (**siehe Ausnahmen unten!**), WMC, WMS, WOB
-- **Nicht funktionierende Brötje-Modelle: BOK, BLW Mono, BLW Neo, BLW Split, WBC 22.1/28.1, WBC 14.1/22.1, WGB-K 22.1/28.1, WGB 14.1/22.1/28.1/38.1, WHC, WHS, WLC, WLS und alle weiteren Modelle mit IWR Regelung** 
+- **Nicht funktionierende Brötje-Modelle: BOK, BLW Eco, BLW Eco.2, BLW Mono, BLW Mono.1, BLW Neo, BLW Pro.1, BLW Split, BSW Neo, WBC 22.1/28.1, WBC 14.1/22.1, WGB-K 22.1/28.1, WGB 14.1/22.1/28.1/38.1, WHB, WHC, WHS, WLC, WLS und alle weiteren Modelle mit IWR Regelung** 
 - Bösch: Wärmepumpen mit RVS-Controllertyp
-- Elco: Aerotop (**nicht Aerotop Mono!**), Aquatop, Rendamax, Straton, Thision (**nicht Thision Mini!**), Thision S, Thision S Plus, Trigon S Plus
+- Elco: Aerotop (**nicht EVO LN / Mono / Mono.2 / Split / Split.2!**), Aquatop, Rendamax, Straton, Thision (**nicht Thision Mini!**), Thision S, Thision S Plus, Trigon S Plus
 - Alarko: Aldens WM/WS
 - ATAG: QR
-- Atlantic: Alféa, Axeo, Excellia, Extensa, Hynea Hybrid Duo Gaz, Navistem, Perfinox, Varmax
+- Atlantic: Axeo, Alféa Excellia A.I., Alféa Extensa A.I., Hynea Hybrid Duo Gaz, Navistem, Perfinox, Varmax
 - Austria Email: LWP, LWPK
 - Baxi: Luna Platinum, Luna Duo, Block Kondens
 - Boesch: SLS
@@ -33,8 +33,8 @@ Dies ist eine Liste von Modellen verschiedener Hersteller, die in der Vergangenh
 - Hansa: SND
 - Herz: Commotherm 5 DeLuxe
 - Hotjet: One2, Wx, ZETXe, ZETXi
-- Ideal: Logic Air Heat Pump
-- Interdomo: Domostar GBK 25H/SH
+- Ideal Heating: Logic Air Heat Pump
+- Interdomo: Domostar GBK 25H/SH, OBK (HC 232)
 - MAN/MHG: Ecostar 200
 - MHG: ecoWP Xe, Procon E
 - Oilon: SH, SHx
@@ -53,6 +53,8 @@ Dies ist eine Liste von Modellen verschiedener Hersteller, die in der Vergangenh
 - Thermics: Energie
 - Thermital: TBox Clima TOP
 - Tifell: Biofell
-- Viessmann: Vitotwin 300-W
+- Variheat: 110C
+- Viadrus : Claudius K1, K2
+- Viessmann: Vitotwin 300-W (ausschließlich!)
 - Wamak: AiWa, DB
 - Weishaupt: WTU
