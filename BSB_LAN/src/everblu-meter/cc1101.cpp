@@ -429,7 +429,6 @@ bool get_cc1101_version(bool show)
 {
   uint8_t part_number = halRfReadReg(PARTNUM_ADDR);
   uint8_t version = halRfReadReg(VERSION_ADDR);
-  bool found = version!=0x00 && version!=0xFF ;
   if (show) {
     optPrintFmtToDebug(debug_out, "CC1101 Version : 0x%02X%02X %s\n", part_number, version);  
   }

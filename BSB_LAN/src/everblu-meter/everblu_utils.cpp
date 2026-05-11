@@ -186,7 +186,7 @@ int encode2serial_1_3(uint8_t *inputBuffer, int inputBufferLen, uint8_t *outputB
     // is encoded to:
     // #0123456 7###0123 4567###0 1234567# ##012345 6s7# (# -> Start/Stop bit)
 
-    int bytepos;
+    int bytepos = 0;
     int bitpos;
     int i;
     int j = 0;
