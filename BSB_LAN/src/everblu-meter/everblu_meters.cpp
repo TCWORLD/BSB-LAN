@@ -134,6 +134,7 @@ float everblu_scanFrequency433MHz(bool restart, long *meter_data) {
     
     // Scan just finished. Mark as done
     scanDone = true;
+    config->enable = 1;
     cc1101_sleep(); // Finished with the RF for now.
     if (fStart > 0) {
         // If we found a valid frequency band, then pick the centre of the band.
@@ -207,8 +208,8 @@ bool everblu_initialise(long *meter_data) {
     }
     // Populate meter data with last known values if requested
     everblu_lastKnownMeterRead(meter_data);
-    // Reset frequency to unknwon if out of range
-    if ((config->frequency < CC1101_FREQUENCY_MIN) || (config->frequency > CC1101_FREQUENCY_MAX)) {
+    // Reset frequency to unknown if out of range or rescan requested
+    if ((config->enable == 0x5A) || (config->frequency < CC1101_FREQUENCY_MIN) || (config->frequency > CC1101_FREQUENCY_MAX)) {
         config->frequency = -1.0f;
     }
     // Check that hardware exists without actually configuring the RF
