@@ -148,6 +148,14 @@ uint8_t logTelegram = LOGTELEGRAM_OFF;
 unsigned long log_interval = 60;  // Logging interval (to SD card, UDP and MQTT broker) in seconds
 parameter log_parameters[40] = {
 // parameter, destination (as in dest_address below, -1 means "default (dest_address) address")
+  {  700, -1},
+  {  701, -1},
+  {701.4, -1},
+  {  710, -1},
+  {  712, -1},
+  {  714, -1},
+  { 1610, -1},
+  { 1612, -1},
   { 1620, -1},
   { 3110, -1},
   { 3111, -1},
@@ -163,6 +171,7 @@ parameter log_parameters[40] = {
   { 8412, -1},
   { 8413, -1},
   { 8425, -1},
+  { 8450, -1},
   { 8458, -1},
   { 8460, -1},
   { 8700, -1},
@@ -171,22 +180,14 @@ parameter log_parameters[40] = {
   { 8820, -1},
   { 8821, -1},
   { 8830, -1},
+  { 8840, -1},
+  {10112, -1},
+  {10024, -1},
+  {10025, -1},
+  {10029, -1},
   {20800, -1},
   {20801, -1},
   {20802, -1},
-  {  700, -1},
-  {  701, -1},
-  {701.4, -1},
-  {  710, -1},
-  {  712, -1},
-  {  714, -1},
-  {10112, -1},
-  { 1610, -1},
-  { 1612, -1},
-  { 1645, -1},
-  {10024, -1},
-  {10025, -1},
-  {10029, -1}
 };
 
 #ifndef BSB_LAN_PRIVATECONFIG
