@@ -4,7 +4,8 @@
 #define S516_0_TEXT "Standard values TSP"
 #define S561_0_TEXT "Domestic water cycle"
 #define S700_0_TEXT "Heating mode"
-#define S710_0_TEXT "Comfort setpoint "
+#define S701_0_TEXT "Override setpoint"
+#define S710_0_TEXT "Comfort setpoint"
 #define S712_0_TEXT "Room temp reduced setpoint"
 #define S714_0_TEXT "Room temp protective setpoint cooling circuit 1"
 #define S716_0_TEXT "Comfort setpoint max"
@@ -239,6 +240,9 @@
 #define E700_0_01_TEXT "Automatic"
 #define E700_0_02_TEXT "Reduced"
 #define E700_0_03_TEXT "Comfort"
+#define E701_0_00_TEXT "Cooler"
+#define E701_0_01_TEXT "Setpoint"
+#define E701_0_02_TEXT "Warmer"
 #define E850_0_00_TEXT "Off"
 #define E850_0_01_TEXT "Functional heating"
 #define E850_0_02_TEXT "Curing heating"
@@ -1410,6 +1414,13 @@ const char E700_0[] = {
 "\x03 " E700_0_03_TEXT // Comfort
 };
 
+// 701 - Override setpoint
+const char E701_0[] = {
+"\x00 " E701_0_00_TEXT "\0" // Decreased
+"\x01 " E701_0_01_TEXT "\0" // Setpoint
+"\x02 " E701_0_02_TEXT "\0" // Increased
+};
+
 // 850 - Flooring plaster dry up function
 const char E850_0[] = {
 "\x00 " E850_0_00_TEXT "\0" // Off
@@ -1421,6 +1432,7 @@ const char E850_0[] = {
 };
 
 #define E1000_0 E700_0
+#define E1001_0 E701_0
 #define E1150_0 E850_0
 // 1600 - DHW mode
 const char E1600_0[] = {
@@ -2746,6 +2758,7 @@ const char S561_0[] = S561_0_TEXT;  // Domestic water cycle
 #define S521_0 S501_0                       // Heating cycle
 #define S541_0 S501_0                       // Heating cycle
 const char S700_0[] = S700_0_TEXT;  // Heating mode
+const char S701_0[] = S701_0_TEXT;  // Override setpoint
 const char S710_0[] = S710_0_TEXT;  // Comfort setpoint 
 const char S712_0[] = S712_0_TEXT;  // Room temp reduced setpoint
 const char S714_0[] = S714_0_TEXT;  // Room temp protective setpoint cooling circuit 1
@@ -2763,6 +2776,7 @@ const char S851_0[] = S851_0_TEXT;  // Floor setpoint manually
 const char S856_0[] = S856_0_TEXT;  // Flooring plaster dry up day
 const char S857_0[] = S857_0_TEXT;  // Floor curing days fulfilled
 #define S1000_0 S700_0                       // Heating mode
+#define S1001_0 S701_0                       // Override setpoint
 #define S1010_0 S710_0                       // Comfort setpoint 
 #define S1012_0 S712_0                       // Room temp reduced setpoint
 #define S1014_0 S714_0                       // Room temp protective setpoint cooling circuit 1
@@ -3001,6 +3015,8 @@ const char S10026P5_0[] = S10026P5_0_TEXT;  // Event message 2
 #define S10026P8_0 S10026P2_0                       // Reserve
 #define S10026P9_0 S10026P2_0                       // Reserve
 #define S10026P9_0 S10026P2_0                       // Reserve
+const char S_T_DUR[] = "Duration warmer/cooler function";
+const char S_T_OFFS[] = "Setpoint readjustment warmer/cooler function";
 const char S_WD_1[] = "Monday";
 const char S_WD_2[] = "Tuesday";
 const char S_WD_3[] = "Wednesday";
@@ -3041,10 +3057,10 @@ const char STR_SAVE[] = "Store parameter";
 const char S_VACEND[] = "Holidays end";
 
 const cmd_t cmdtbl[]={
-{0x053D000B,  VT_DATETIME,        0,     S0,       0,                  NULL,         DEFAULT_FLAG, 255, 255},
-{0x053D000B,  VT_TIME,            1,     S1,       0,                  NULL,         DEFAULT_FLAG, 255, 255},
-{0x053D000B,  VT_DAYMONTH,        2,     S2,       0,                  NULL,         DEFAULT_FLAG, 255, 255},
-{0x053D000B,  VT_YEAR,            3,     S3,       0,                  NULL,         DEFAULT_FLAG, 255, 255},
+{0x053D000B,  VT_DATETIME,        0,     S0,       0,                  NULL,         DEFAULT_FLAG, DEV_ALL},
+{0x053D000B,  VT_TIME,            1,     S1,       0,                  NULL,         DEFAULT_FLAG, DEV_ALL},
+{0x053D000B,  VT_DAYMONTH,        2,     S2,       0,                  NULL,         DEFAULT_FLAG, DEV_ALL},
+{0x053D000B,  VT_YEAR,            3,     S3,       0,                  NULL,         DEFAULT_FLAG, DEV_ALL},
 {0x053D0A8C,  VT_TIMEPROG,        501,   S_WD_1,   0,                  NULL,         DEFAULT_FLAG, 211, 213},
 {0x053D0A8D,  VT_TIMEPROG,        501.1, S_WD_2,   0,                  NULL,         DEFAULT_FLAG, 211, 213},
 {0x053D0A8E,  VT_TIMEPROG,        501.2, S_WD_3,   0,                  NULL,         DEFAULT_FLAG, 211, 213},
@@ -3091,7 +3107,10 @@ const cmd_t cmdtbl[]={
 {0x053D0AA6,  VT_TIMEPROG,        561.6, S_WD_7,   0,                  NULL,         DEFAULT_FLAG, 211, 213},
 {0x053D05B3,  VT_YESNO,           576,   S576_0,   sizeof(ENUM_YESNO), ENUM_YESNO,   DEFAULT_FLAG, 211, 213}, // Standard values TSP
 {0x2D3D0574,  VT_ENUM,            700,   S700_0,   sizeof(E700_0),     E700_0,       DEFAULT_FLAG, 211, 213}, // Heating mode
-{0x2D3D0574,  VT_ENUM,            700,   S_BA_TEXT,sizeof(E_BA_HK),    E_BA_HK,      DEFAULT_FLAG, 255, 255}, // Operating mode
+{0x053D1A83,  VT_ENUM,            701,   S701_0,   sizeof(E701_0),     E701_0,       DEFAULT_FLAG, 211, 213}, // Override setpoint
+{0x053D1AA5,  VT_HOURS_SHORT,     701.3, S_T_DUR,  0,                  NULL,         DEFAULT_FLAG, DEV_ALL}, // Duration warmer/cooler function
+{0x053D1AA6,  VT_TEMP,            701.4, S_T_OFFS, 0,                  NULL,         DEFAULT_FLAG, DEV_ALL}, // Setpoint readjustment warmer/cooler function
+{0x2D3D0574,  VT_ENUM,            700,   S_BA_TEXT,sizeof(E_BA_HK),    E_BA_HK,      DEFAULT_FLAG, DEV_ALL}, // Operating mode
 {0x2D3D058E,  VT_TEMP,            710,   S710_0,   0,                  NULL,         DEFAULT_FLAG, 211, 213}, // Comfort setpoint 
 {0x2D3D0590,  VT_TEMP,            712,   S712_0,   0,                  NULL,         DEFAULT_FLAG, 211, 213}, // Room temp reduced setpoint
 {0x2D3D0592,  VT_TEMP,            714,   S714_0,   0,                  NULL,         FL_OEM,       211, 213}, // Room temp protective setpoint cooling circuit 1
@@ -3113,7 +3132,10 @@ const cmd_t cmdtbl[]={
 {0x653D0A1A,  VT_TEMP,            902.1, S902P1_0, 0,                  NULL,         DEFAULT_FLAG, 211, 213}, // Room temp Comfort setpoint cooling circuit 1
 {0x653D0A1A,  VT_TEMP,            902.2, S902P2_0, 0,                  NULL,         DEFAULT_FLAG, 211, 213}, // Room temp Comfort setpoint cooling circuit 1
 {0x2E3D0574,  VT_ENUM,            1000,  S1000_0,  sizeof(E1000_0),    E1000_0,      DEFAULT_FLAG, 211, 213}, // Heating mode
-{0x2E3D0574,  VT_ENUM,            1000,  S_BA_TEXT,sizeof(E_BA_HK),    E_BA_HK,      DEFAULT_FLAG, 255, 255}, // Operating mode
+{0x2E3D0574,  VT_ENUM,            1000,  S_BA_TEXT,sizeof(E_BA_HK),    E_BA_HK,      DEFAULT_FLAG, DEV_ALL}, // Operating mode
+{0x063D1A83,  VT_ENUM,            1001,  S1001_0,  sizeof(E1001_0),    E1001_0,      DEFAULT_FLAG, 211, 213}, // Override setpoint
+{0x063D1AA5,  VT_HOURS_SHORT,     1001.3,S_T_DUR,  0,                  NULL,         DEFAULT_FLAG, DEV_ALL}, // Duration warmer/cooler function
+{0x063D1AA6,  VT_TEMP,            1001.4,S_T_OFFS, 0,                  NULL,         DEFAULT_FLAG, DEV_ALL}, // Setpoint readjustment warmer/cooler function
 {0x2E3D058E,  VT_TEMP,            1010,  S1010_0,  0,                  NULL,         DEFAULT_FLAG, 211, 213}, // Comfort setpoint 
 {0x2E3D0590,  VT_TEMP,            1012,  S1012_0,  0,                  NULL,         DEFAULT_FLAG, 211, 213}, // Room temp reduced setpoint
 {0x2E3D0592,  VT_TEMP,            1014,  S1014_0,  0,                  NULL,         FL_OEM,       211, 213}, // Room temp protective setpoint cooling circuit 1
@@ -3131,7 +3153,7 @@ const cmd_t cmdtbl[]={
 {0x2E3D0DF2,  VT_BYTE,            1156,  S1156_0,  0,                  NULL,         FL_RONLY,     211, 213}, // Flooring plaster dry up day
 {0x223D0B43,  VT_BYTE,            1157,  S1157_0,  0,                  NULL,         FL_RONLY,     211, 213}, // Floor curing days fulfilled
 {0x313D0571,  VT_ENUM,            1600,  S1600_0,  sizeof(E1600_0),    E1600_0,      DEFAULT_FLAG, 211, 213}, // DHW mode
-{0x313D0571,  VT_ENUM,            1600,  S_BA_TEXT,sizeof(E_BA_TW),    E_BA_TW,      DEFAULT_FLAG, 255, 255}, // Operating mode
+{0x313D0571,  VT_ENUM,            1600,  S_BA_TEXT,sizeof(E_BA_TW),    E_BA_TW,      DEFAULT_FLAG, DEV_ALL}, // Operating mode
 {0x313D06B9,  VT_TEMP,            1610,  S1610_0,  0,                  NULL,         DEFAULT_FLAG, 211, 213}, // DHW temperature nominal setpoint
 {0x313D06BA,  VT_TEMP,            1612,  S1612_0,  0,                  NULL,         DEFAULT_FLAG, 211, 213}, // DHW temperature reduced setpoint
 {0x313D06B8,  VT_TEMP,            1614,  S1614_0,  0,                  NULL,         FL_OEM,       211, 213}, // DHW temperature nominal setpoint max
@@ -3208,10 +3230,10 @@ const cmd_t cmdtbl[]={
 {0x053D05FE,  VT_ONOFF,           6120,  S6120_0,  sizeof(ENUM_ONOFF), ENUM_ONOFF,   DEFAULT_FLAG, 211, 213}, // Frost protection for the plant
 {0x053D0BBF,  VT_YESNO,           6201,  S6201_0,  sizeof(ENUM_YESNO), ENUM_YESNO,   DEFAULT_FLAG, 211, 213}, // Delete sensors
 {0x053D000E,  VT_FP1,             6220,  S6220_0,  0,                  NULL,         FL_RONLY,     211, 213}, // Device SW version
-{0x053D0001,  VT_STRING,          6224,  STR_GI,   0,                  NULL,         FL_RONLY, 255, 255},
-{0x053D0002,  VT_UINT,            6225,  STR_GF,   0,                  NULL,         FL_RONLY, 255, 255},
-{0x053D0003,  VT_UINT,            6226,  STR_GV,   0,                  NULL,         FL_RONLY, 255, 255},
-{0x053D0004,  VT_FP1,             6227,  STR_OV,   0,                  NULL,         FL_RONLY, 255, 255},
+{0x053D0001,  VT_STRING,          6224,  STR_GI,   0,                  NULL,         FL_RONLY,     DEV_ALL},
+{0x053D0002,  VT_UINT,            6225,  STR_GF,   0,                  NULL,         FL_RONLY,     DEV_ALL},
+{0x053D0003,  VT_UINT,            6226,  STR_GV,   0,                  NULL,         FL_RONLY,     DEV_ALL},
+{0x053D0004,  VT_FP1,             6227,  STR_OV,   0,                  NULL,         FL_RONLY,     DEV_ALL},
 {0x053D0CA0,  VT_UINT10,          6228,  S6228_0,  0,                  NULL,         FL_OEM+FL_RONLY, 211, 213}, // Bootloader version
 {0x053D1770,  VT_DWORD,           6345,  S6345_0,  0,                  NULL,         FL_OEM,       211, 213}, // Code Commissioning
 {0x213D061E,  VT_BYTE,            6570,  S6570_0,  0,                  NULL,         FL_RONLY,     211, 213}, // Partial diagram heat circuit 1
@@ -3312,34 +3334,34 @@ const cmd_t cmdtbl[]={
 {0x253D06C2,  VT_HOURS,           8840,  S8840_0,  0,                  NULL,         DEFAULT_FLAG, 211, 213}, // Hours run DHW pump
 {0x253D06C3,  VT_HOURS,           8842,  S8842_0,  0,                  NULL,         DEFAULT_FLAG, 211, 213}, // Hours run Electric immersion heater DHW
 {0x313D0B24,  VT_TEMP,            8852,  S8852_0,  0,                  NULL,         FL_RONLY,     211, 213}, // DHW consumption temp
-{0x2D3D0215,  VT_TEMP,            10000, S10000,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF+FL_SPECIAL_INF, 255, 255},
+{0x2D3D0215,  VT_TEMP,            10000, S10000,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF+FL_SPECIAL_INF, DEV_ALL},
 {0x2D3D021C,  VT_TEMP,            10000, S10000,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF, 49, 255},
 {0x2D3D021C,  VT_TEMP,            10000, S10000,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF, 50, 255},
 {0x2D3D021C,  VT_TEMP,            10000, S10000,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF, 51, 255},
 {0x2D3D021C,  VT_TEMP,            10000, S10000,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF, 52, 255},
 {0x2D3D021C,  VT_TEMP,            10000, S10000,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF, 59, 255},
-{0x2E3E0215,  VT_TEMP,            10001, S10001,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF+FL_SPECIAL_INF, 255, 255},
+{0x2E3E0215,  VT_TEMP,            10001, S10001,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF+FL_SPECIAL_INF, DEV_ALL},
 {0x2E3D021C,  VT_TEMP,            10001, S10001,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF, 49, 255},
 {0x2E3D021C,  VT_TEMP,            10001, S10001,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF, 50, 255},
 {0x2E3D021C,  VT_TEMP,            10001, S10001,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF, 51, 255},
 {0x2E3D021C,  VT_TEMP,            10001, S10001,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF, 52, 255},
 {0x2E3D021C,  VT_TEMP,            10001, S10001,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF, 59, 255},
-{0x2F3F0215,  VT_TEMP,            10002, S10002,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF+FL_SPECIAL_INF, 255, 255},
+{0x2F3F0215,  VT_TEMP,            10002, S10002,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF+FL_SPECIAL_INF, DEV_ALL},
 {0x2F3D021C,  VT_TEMP,            10002, S10002,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF, 49, 255},
 {0x2F3D021C,  VT_TEMP,            10002, S10002,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF, 50, 255},
 {0x2F3D021C,  VT_TEMP,            10002, S10002,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF, 51, 255},
 {0x2F3D021C,  VT_TEMP,            10002, S10002,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF, 52, 255},
 {0x2F3D021C,  VT_TEMP,            10002, S10002,   0,                  NULL,         DEFAULT_FLAG+FL_WONLY+FL_FORCE_INF, 59, 255},
-{0x05000213,  VT_CUSTOM_BIT,      10014, S_BURNER, sizeof(E_BURNER),   E_BURNER,     FL_RONLY, 255, 255},
-{0x05000213,  VT_CUSTOM_ENUM,     10015, S_SONDER, sizeof(E_SONDER),   E_SONDER,     FL_RONLY, 255, 255},
-{0x2D00020F,  VT_CUSTOM_ENUM,     10016, S_BA_TEXT,sizeof(E_BA_WH),    E_BA_WH,      FL_RONLY, 49, 255},
-{0x2D00020F,  VT_CUSTOM_ENUM,     10016, S_BA_TEXT,sizeof(E_BA_WH),    E_BA_WH,      FL_RONLY, 50, 255},
-{0x2D00020F,  VT_CUSTOM_ENUM,     10016, S_BA_TEXT,sizeof(E_BA_WH),    E_BA_WH,      FL_RONLY, 51, 255},
-{0x2D00020F,  VT_CUSTOM_ENUM,     10016, S_BA_TEXT,sizeof(E_BA_WH),    E_BA_WH,      FL_RONLY, 52, 255},
-{0x2D00020F,  VT_CUSTOM_ENUM,     10016, S_BA_TEXT,sizeof(E_BA_WH),    E_BA_WH,      FL_RONLY, 59, 255},
-{0x0500021F,  VT_TEMP,            10017, S10017,   0,                  NULL,         DEFAULT_FLAG+FL_FORCE_INF, 255, 255},
-{0x31000212,  VT_BIT,             10018, S10018,   sizeof(ENUM_TWW),   ENUM_TWW,     FL_RONLY, 255, 255},
-{0x313D0573,  VT_ONOFF,           10019, S10019,   sizeof(ENUM_ONOFF), ENUM_ONOFF,   DEFAULT_FLAG+FL_WONLY, 255, 255},
+{0x05000213,  VT_CUSTOM_BIT,      10014, S_BURNER, sizeof(E_BURNER),   E_BURNER,     FL_RONLY,     DEV_ALL},
+{0x05000213,  VT_CUSTOM_ENUM,     10015, S_SONDER, sizeof(E_SONDER),   E_SONDER,     FL_RONLY,     DEV_ALL},
+{0x2D00020F,  VT_CUSTOM_ENUM,     10016, S_BA_TEXT,sizeof(E_BA_WH),    E_BA_WH,      FL_RONLY,     49, 255},
+{0x2D00020F,  VT_CUSTOM_ENUM,     10016, S_BA_TEXT,sizeof(E_BA_WH),    E_BA_WH,      FL_RONLY,     50, 255},
+{0x2D00020F,  VT_CUSTOM_ENUM,     10016, S_BA_TEXT,sizeof(E_BA_WH),    E_BA_WH,      FL_RONLY,     51, 255},
+{0x2D00020F,  VT_CUSTOM_ENUM,     10016, S_BA_TEXT,sizeof(E_BA_WH),    E_BA_WH,      FL_RONLY,     52, 255},
+{0x2D00020F,  VT_CUSTOM_ENUM,     10016, S_BA_TEXT,sizeof(E_BA_WH),    E_BA_WH,      FL_RONLY,     59, 255},
+{0x0500021F,  VT_TEMP,            10017, S10017,   0,                  NULL,         DEFAULT_FLAG+FL_FORCE_INF, DEV_ALL},
+{0x31000212,  VT_BIT,             10018, S10018,   sizeof(ENUM_TWW),   ENUM_TWW,     FL_RONLY, DEV_ALL},
+{0x313D0573,  VT_ONOFF,           10019, S10019,   sizeof(ENUM_ONOFF), ENUM_ONOFF,   DEFAULT_FLAG+FL_WONLY, DEV_ALL},
 {0x0D3D092C,  VT_TEMP,            10020, S10020_0, 0,                  NULL,         DEFAULT_FLAG, 211, 213}, // Boiler temp min limitation
 {0x0D3D092B,  VT_TEMP,            10021, S10021_0, 0,                  NULL,         DEFAULT_FLAG, 211, 213}, // Boiler temp max limitation
 {0x053D1ACC,  VT_YESNO,           10022, S10022_0, sizeof(ENUM_YESNO), ENUM_YESNO,   FL_RONLY,     211, 213}, // LPB interface available
@@ -3381,21 +3403,21 @@ const cmd_t cmdtbl[]={
 {0x0D3D08EB,  VT_TEMP,            10030, S10030_0, 0,                  NULL,         DEFAULT_FLAG, 211, 213}, // Boiler temperature setpoint in manual operation
 {0x053D3022,  VT_PERCENT_NN,      10031, S10031_0, 0,                  NULL,         DEFAULT_FLAG, 211, 213}, // Controller stop setpoint
 {0x053D157C,  VT_YESNO,           10032, S10032_0, sizeof(ENUM_YESNO), ENUM_YESNO,   DEFAULT_FLAG, 211, 213}, // User Reset
-{0x2D00020F,  VT_CUSTOM_ENUM,     10110, S_BATHK1, sizeof(E_BAT_WH),   E_BAT_WH,     FL_RONLY, 49, 255},
-{0x2D00020F,  VT_CUSTOM_ENUM,     10110, S_BATHK1, sizeof(E_BAT_WH),   E_BAT_WH,     FL_RONLY, 50, 255},
-{0x2D00020F,  VT_CUSTOM_ENUM,     10110, S_BATHK1, sizeof(E_BAT_WH),   E_BAT_WH,     FL_RONLY, 51, 255},
-{0x2D00020F,  VT_CUSTOM_ENUM,     10110, S_BATHK1, sizeof(E_BAT_WH),   E_BAT_WH,     FL_RONLY, 52, 255},
-{0x2D00020F,  VT_CUSTOM_ENUM,     10110, S_BATHK1, sizeof(E_BAT_WH),   E_BAT_WH,     FL_RONLY, 59, 255},
-{0x2D3D0572,  VT_ENUM,            10110, S_BATHK1, sizeof(E_BA_TEMP),  E_BA_TEMP,    DEFAULT_FLAG+FL_WONLY, 255, 255},
-{0x2D000231,  VT_CUSTOM_ENUM,     10111, S_BACHK1, sizeof(E_BACHK)  ,  E_BACHK,      FL_RONLY, 255, 255},
-{0x2D000231,  VT_CUSTOM_ENUM,     10112, S_ZPCHK1, sizeof(E_ZPCHK)  ,  E_ZPCHK,      FL_RONLY, 255, 255},
-{0x2D000231,  VT_CUSTOM_BYTE,     10113, S_ZPDUR1, sizeof(E_ZPDUR)  ,  E_ZPDUR,      FL_RONLY, 255, 255},
-{0x2E3D0572,  VT_ENUM,            10120, S_BATHK2, sizeof(E_BA_TEMP),  E_BA_TEMP,    DEFAULT_FLAG+FL_WONLY, 255, 255},
-{0x2E000231,  VT_CUSTOM_ENUM,     10121, S_BACHK2, sizeof(E_BACHK),    E_BACHK,      FL_RONLY, 255, 255},
-{0x2E000231,  VT_CUSTOM_ENUM,     10122, S_ZPCHK2, sizeof(E_ZPCHK)  ,  E_ZPCHK,      FL_RONLY, 255, 255},
-{0x2E000231,  VT_CUSTOM_BYTE,     10123, S_ZPDUR2, sizeof(E_ZPDUR)  ,  E_ZPDUR,      FL_RONLY, 255, 255},
-{0x2F3D0572,  VT_ENUM,            10130, S_BATHK3, sizeof(E_BA_TEMP),  E_BA_TEMP,    DEFAULT_FLAG+FL_WONLY, 255, 255},
-{0x2F000231,  VT_CUSTOM_ENUM,     10131, S_BACHK3, sizeof(E_BACHK),    E_BACHK,      FL_RONLY, 255, 255},
-{0x2F000231,  VT_CUSTOM_ENUM,     10132, S_ZPCHK3, sizeof(E_ZPCHK)  ,  E_ZPCHK,      FL_RONLY, 255, 255},
-{0x2F000231,  VT_CUSTOM_BYTE,     10133, S_ZPDUR3, sizeof(E_ZPDUR)  ,  E_ZPDUR,      FL_RONLY, 255, 255},
+{0x2D00020F,  VT_CUSTOM_ENUM,     10110, S_BATHK1, sizeof(E_BAT_WH),   E_BAT_WH,     FL_RONLY,     49, 255},
+{0x2D00020F,  VT_CUSTOM_ENUM,     10110, S_BATHK1, sizeof(E_BAT_WH),   E_BAT_WH,     FL_RONLY,     50, 255},
+{0x2D00020F,  VT_CUSTOM_ENUM,     10110, S_BATHK1, sizeof(E_BAT_WH),   E_BAT_WH,     FL_RONLY,     51, 255},
+{0x2D00020F,  VT_CUSTOM_ENUM,     10110, S_BATHK1, sizeof(E_BAT_WH),   E_BAT_WH,     FL_RONLY,     52, 255},
+{0x2D00020F,  VT_CUSTOM_ENUM,     10110, S_BATHK1, sizeof(E_BAT_WH),   E_BAT_WH,     FL_RONLY,     59, 255},
+{0x2D3D0572,  VT_ENUM,            10110, S_BATHK1, sizeof(E_BA_TEMP),  E_BA_TEMP,    DEFAULT_FLAG+FL_WONLY, DEV_ALL},
+{0x2D000231,  VT_CUSTOM_ENUM,     10111, S_BACHK1, sizeof(E_BACHK)  ,  E_BACHK,      FL_RONLY,     DEV_ALL},
+{0x2D000231,  VT_CUSTOM_ENUM,     10112, S_ZPCHK1, sizeof(E_ZPCHK)  ,  E_ZPCHK,      FL_RONLY,     DEV_ALL},
+{0x2D000231,  VT_CUSTOM_BYTE,     10113, S_ZPDUR1, sizeof(E_ZPDUR)  ,  E_ZPDUR,      FL_RONLY,     DEV_ALL},
+{0x2E3D0572,  VT_ENUM,            10120, S_BATHK2, sizeof(E_BA_TEMP),  E_BA_TEMP,    DEFAULT_FLAG+FL_WONLY, DEV_ALL},
+{0x2E000231,  VT_CUSTOM_ENUM,     10121, S_BACHK2, sizeof(E_BACHK),    E_BACHK,      FL_RONLY,     DEV_ALL},
+{0x2E000231,  VT_CUSTOM_ENUM,     10122, S_ZPCHK2, sizeof(E_ZPCHK)  ,  E_ZPCHK,      FL_RONLY,     DEV_ALL},
+{0x2E000231,  VT_CUSTOM_BYTE,     10123, S_ZPDUR2, sizeof(E_ZPDUR)  ,  E_ZPDUR,      FL_RONLY,     DEV_ALL},
+{0x2F3D0572,  VT_ENUM,            10130, S_BATHK3, sizeof(E_BA_TEMP),  E_BA_TEMP,    DEFAULT_FLAG+FL_WONLY, DEV_ALL},
+{0x2F000231,  VT_CUSTOM_ENUM,     10131, S_BACHK3, sizeof(E_BACHK),    E_BACHK,      FL_RONLY,     DEV_ALL},
+{0x2F000231,  VT_CUSTOM_ENUM,     10132, S_ZPCHK3, sizeof(E_ZPCHK)  ,  E_ZPCHK,      FL_RONLY,     DEV_ALL},
+{0x2F000231,  VT_CUSTOM_BYTE,     10133, S_ZPDUR3, sizeof(E_ZPDUR)  ,  E_ZPDUR,      FL_RONLY,     DEV_ALL},
 
