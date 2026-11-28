@@ -1,5 +1,5 @@
 /************************************************************************************/
-/**********************************************<**************************************/
+/************************************************************************************/
 /* Settings -   BEGIN                                                               */
 /************************************************************************************/
 /************************************************************************************/
@@ -14,6 +14,8 @@
  * is available, fallback will take place to German.
 */
 #define LANG EN
+
+#include "BSB_LAN_privateconfig.h"
 
 /*
 Allow to initialize program configuration by reading settings from EEPROM
@@ -86,7 +88,9 @@ byte trusted_ip_addr2[4] = {0,0,0,0};
  * User:Password
  */
 //char USER_PASS[64] = "User:Password";
-char USER_PASS[64] = "";      // HTTP-Auth will be disabled if USER_PASS string length is zero
+#ifndef BSB_LAN_PRIVATECONFIG
+char USER_PASS[64] = "";
+#endif
 
 /*
  *  Enter a MAC address, found either on the EthernetShield or use the one below.
@@ -185,9 +189,11 @@ parameter log_parameters[40] = {
   {10029, -1}
 };
 
+#ifndef BSB_LAN_PRIVATECONFIG
 char mqtt_broker_addr[65] = "homeassistant.local:1883"; // MQTT broker. Adjust LoggingMode to activate. Can be IP address or hostname. Optional port can be specified after trailing colon. If omitted, port defaults to 1883.
 char MQTTUsername[65] = "user";                 // Set username for MQTT broker here or set empty string if no username/password is used.
 char MQTTPassword[65] = "pass";                 // Set password for MQTT broker here or set empty string if no password is used.
+#endif
 char MQTTTopicPrefix[65] = "BSB-LAN"; 	        // Mandatory: Choose the "topic" for MQTT messages here.
 bool MQTTRefAD = false;                         // Update the MQTT auto-discovery entries in case the broker loses this information.
 
@@ -305,7 +311,9 @@ byte verbose = 1;     // If set to 1, all messages on the bus are printed to deb
 bool show_unknown = true; // true - show all parameters, false - hide unknown parameters from web display (parameters will still be queried and therefore take time!)
 
 // Storage for custom EEPROM values. Set initial values here.
-byte custom_eeprom[64] = { 0xEB,0x18,0x02,0x01,0x3C,0xE8,0xD8,0x43,0x1B,0x6E,0x07,0x00,0xC4,0x00,0x00,0x00,0x0E,0x00,0x00,0x00,0x09,0x3E,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00 };
+#ifndef BSB_LAN_PRIVATECONFIG
+byte custom_eeprom[64] = {};
+#endif
 
 #define CONFIG_VERSION 43
 
